@@ -181,6 +181,13 @@ cards.forEach(c => {
   let chosen = null, cur = null, idx = 0, lastSwipe = 0;
 
   const cardImgs = card => [...card.querySelectorAll('.card__img img')];
+  // fotos del modelo (solo con el color base, porque en ellas la camiseta es blanca)
+  const gallery = card => {
+    const g = cardImgs(card).map(im => ({ src: im.getAttribute('src'), alt: im.alt }));
+    let ex = []; try { ex = JSON.parse(card.dataset.extra || '[]'); } catch (e) {}
+    const base = !colorsOf(card).length || (card._ci || 0) === 0;
+    return base ? g.concat(ex.map(x => ({ src: x.s, alt: x.a }))) : g;
+  };
   const colorsOf = card => { try { return JSON.parse(card.dataset.colors || '[]'); } catch (e) { return []; } };
 
   // Cambia el color de una prenda (foto de la tarjeta y de la ficha)
@@ -195,7 +202,7 @@ cards.forEach(c => {
   }
 
   function show(i) {
-    const imgs = cardImgs(cur); idx = (i + imgs.length) % imgs.length;
+    const imgs = gallery(cur); idx = (i + imgs.length) % imgs.length;
     big.src = imgs[idx].src; big.alt = imgs[idx].alt;
     thumbs.querySelectorAll('.prod__thumb').forEach((b, k) => b.setAttribute('aria-pressed', k === idx));
     main.classList.remove('is-zoom');
@@ -204,13 +211,13 @@ cards.forEach(c => {
 
   function buildThumbs() {
     thumbs.innerHTML = '';
-    cardImgs(cur).forEach((im, i) => {
+    gallery(cur).forEach((im, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'prod__thumb';
-      b.setAttribute('aria-label', i ? 'Ver parte trasera' : 'Ver parte delantera');
+      b.setAttribute('aria-label', i === 0 ? 'Ver parte delantera' : i === 1 ? 'Ver parte trasera' : 'Ver foto con modelo');
       const t = new Image(); t.src = im.src; t.alt = ''; b.appendChild(t);
       b.addEventListener('click', () => show(i)); thumbs.appendChild(b);
     });
-    const many = cardImgs(cur).length > 1;
+    const many = gallery(cur).length > 1;
     thumbs.style.display = many ? '' : 'none';
     main.querySelectorAll('.prod__nav').forEach(n => n.hidden = !many);
   }
@@ -348,17 +355,3 @@ document.getElementById('newsForm').addEventListener('submit', async e => {
   }
   btn.disabled = false;
 });
-
-
-// Lookbook: ampliar fotos
-(function () {
-  const dlg = document.getElementById('lookDlg'); if (!dlg || !dlg.showModal) return;
-  const btns = [...document.querySelectorAll('.look')], big = document.getElementById('lookImg'); let k = 0;
-  const show = i => { k = (i + btns.length) % btns.length; const im = btns[k].querySelector('img'); big.src = im.src; big.alt = im.alt; };
-  btns.forEach((b, i) => b.addEventListener('click', () => { show(i); dlg.showModal(); }));
-  document.getElementById('lookClose').addEventListener('click', () => dlg.close());
-  document.getElementById('lookPrev').addEventListener('click', () => show(k - 1));
-  document.getElementById('lookNext').addEventListener('click', () => show(k + 1));
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(k + 1); else if (e.key === 'ArrowLeft') show(k - 1); });
-})();
