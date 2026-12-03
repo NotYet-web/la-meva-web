@@ -290,6 +290,7 @@ cards.forEach(c => {
   });
   main.addEventListener('click', e => {
     if (Date.now() - lastSwipe < 400 || e.target.closest('.prod__nav')) return;
+    if (window.matchMedia('(hover: none)').matches) return; // en móvil no se hace zoom al tocar
     main.classList.toggle('is-zoom');
   });
   main.addEventListener('mousemove', e => {

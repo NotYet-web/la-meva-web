@@ -333,3 +333,19 @@ html.is-locked { overflow: hidden; }
 .look-dlg::backdrop { background: rgba(60, 15, 35, .7); }
 .look-dlg img { display: block; max-width: 100%; max-height: 92vh; margin: auto; }
 @media (max-width: 640px) { .looks { grid-template-columns: repeat(2, 1fr); } }
+
+/* ====== Ficha en móvil: foto completa, sin recortes ni zoom accidental ====== */
+.prod__main img { object-fit: contain; }
+.prod__main { background: #fff; }
+@media (max-width: 760px) {
+  .prod { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: 20px; }
+  .prod__gallery { padding: .6rem; }
+  .prod__main { aspect-ratio: 3 / 4; max-height: 62dvh; width: 100%; margin: 0 auto; border-radius: 14px; }
+  .prod__thumbs { overflow-x: auto; padding-bottom: .2rem; }
+  .prod__thumb { flex: 0 0 3.6rem; }
+}
+@media (hover: none) { .prod__main, .prod__main.is-zoom { cursor: default; } .prod__main.is-zoom img { transform: none; } }
+@media (max-width: 760px) {
+  .prod__body { grid-template-columns: minmax(0, 1fr); }
+  .prod__gallery, .prod__info { min-width: 0; }
+}
