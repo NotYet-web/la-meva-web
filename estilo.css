@@ -322,3 +322,14 @@ html.is-locked { overflow: hidden; }
 .cart__ship { font-size: .82rem; opacity: .8; margin: 0 0 1rem; }
 #cartFoot .btn { width: 100%; margin-bottom: .6rem; }
 .cart__note { font-size: .85rem; margin: .4rem 0 0; }
+
+/* ====== Lookbook ====== */
+.looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.5rem 0 0; }
+.look { padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--pink); aspect-ratio: 2 / 3; }
+.look img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.look:hover img { transform: scale(1.04); }
+.look:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.look-dlg { margin: auto; border: 0; padding: 0; background: #000; border-radius: 18px; max-width: min(92vw, 560px); max-height: 92vh; position: relative; overflow: hidden; }
+.look-dlg::backdrop { background: rgba(60, 15, 35, .7); }
+.look-dlg img { display: block; max-width: 100%; max-height: 92vh; margin: auto; }
+@media (max-width: 640px) { .looks { grid-template-columns: repeat(2, 1fr); } }

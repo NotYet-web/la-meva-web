@@ -349,3 +349,16 @@ document.getElementById('newsForm').addEventListener('submit', async e => {
   btn.disabled = false;
 });
 
+
+// Lookbook: ampliar fotos
+(function () {
+  const dlg = document.getElementById('lookDlg'); if (!dlg || !dlg.showModal) return;
+  const btns = [...document.querySelectorAll('.look')], big = document.getElementById('lookImg'); let k = 0;
+  const show = i => { k = (i + btns.length) % btns.length; const im = btns[k].querySelector('img'); big.src = im.src; big.alt = im.alt; };
+  btns.forEach((b, i) => b.addEventListener('click', () => { show(i); dlg.showModal(); }));
+  document.getElementById('lookClose').addEventListener('click', () => dlg.close());
+  document.getElementById('lookPrev').addEventListener('click', () => show(k - 1));
+  document.getElementById('lookNext').addEventListener('click', () => show(k + 1));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(k + 1); else if (e.key === 'ArrowLeft') show(k - 1); });
+})();

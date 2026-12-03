@@ -26,6 +26,7 @@
     <a href="#inicio" class="logo">NotYet</a>
     <nav>
       <a href="#coleccion">Colección</a>
+      <a href="#lookbook">Lookbook</a>
       <a href="#marca">La marca</a>
       <a href="#lista">Newsletter</a>
       <a href="#" class="cart" id="cartBtn">Carrito (<span id="cartCount">0</span>)</a>
@@ -99,7 +100,26 @@
       </div>
     </section>
 
-    <!-- MARCA -->
+        <!-- Lookbook -->
+    <section class="section" id="lookbook">
+      <div class="section__head"><h2>Lookbook</h2></div>
+      <div class="looks">
+        <button class="look" type="button" data-i="0" aria-label="Ampliar foto 1"><img src="img/lookbook-1.jpg" alt="Modelo de pie en la calle de noche con la camiseta NotYet y el pantalón negro" loading="lazy"></button>
+        <button class="look" type="button" data-i="1" aria-label="Ampliar foto 2"><img src="img/lookbook-2.jpg" alt="Modelo mirando al suelo en un garaje con la camiseta NotYet" loading="lazy"></button>
+        <button class="look" type="button" data-i="2" aria-label="Ampliar foto 3"><img src="img/lookbook-3.jpg" alt="Modelo de espaldas con el Ny de la camiseta y los bolsillos de camuflaje rosa" loading="lazy"></button>
+        <button class="look" type="button" data-i="3" aria-label="Ampliar foto 4"><img src="img/lookbook-4.jpg" alt="Modelo en el garaje con la camiseta NotYet y el pantalón ancho negro" loading="lazy"></button>
+        <button class="look" type="button" data-i="4" aria-label="Ampliar foto 5"><img src="img/lookbook-5.jpg" alt="Modelo en la calle de noche con la mano en la cara" loading="lazy"></button>
+        <button class="look" type="button" data-i="5" aria-label="Ampliar foto 6"><img src="img/lookbook-6.jpg" alt="Modelo de espaldas en el garaje con el pantalón de camuflaje rosa" loading="lazy"></button>
+      </div>
+    </section>
+    <dialog class="look-dlg" id="lookDlg" aria-label="Foto ampliada">
+      <button class="prod__close" id="lookClose" type="button" aria-label="Cerrar">&times;</button>
+      <img id="lookImg" alt="">
+      <button class="prod__nav prod__nav--prev" id="lookPrev" type="button" aria-label="Foto anterior">&#8249;</button>
+      <button class="prod__nav prod__nav--next" id="lookNext" type="button" aria-label="Foto siguiente">&#8250;</button>
+    </dialog>
+
+<!-- MARCA -->
     <section class="section brand" id="marca">
       <h2>La marca</h2>
       <div class="brand__cols">
