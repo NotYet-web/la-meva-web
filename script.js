@@ -300,6 +300,7 @@ cards.forEach(c => {
 
   $('prodAdd').addEventListener('click', () => {
     if (!chosen) { msg.textContent = 'Elige una talla primero.'; return; }
+    if (!/\d/.test(cur.querySelector('strong').textContent)) { msg.textContent = 'Esta prenda aún no tiene precio: pronto estará a la venta.'; return; }
     const cols = colorsOf(cur), cn = cols.length ? cols[cur._ci || 0].n : '';
     NYCart.add({ variant: (function () { const v = JSON.parse(cur.dataset.variants || '{}'), c = colorsOf(cur), cn = c.length ? c[cur._ci || 0].n : ''; return (v[cn] || v)[chosen]; })(), name: cur.querySelector('h3').textContent, color: cn || (cur.querySelector('.card__info p').textContent.split(' · ')[0]), size: chosen, price: cur.querySelector('strong').textContent, img: cardImgs(cur)[0].getAttribute('src') });
     msg.textContent = 'Añadida al carrito (talla ' + chosen + ') ✓';
